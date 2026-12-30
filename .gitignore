@@ -24,3 +24,7 @@ local.properties
 .env
 .env.local
 *.log
+
+# Visual Studio database model caches
+*.dbmdl
+*.jfm
