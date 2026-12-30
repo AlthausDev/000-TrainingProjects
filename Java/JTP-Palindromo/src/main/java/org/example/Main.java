@@ -1,19 +1,26 @@
 package org.example;
 
 import java.util.Scanner;
+import java.util.Locale;
+import java.text.Normalizer;
 
 public class Main {
 
-    private static Scanner sc = new Scanner(System.in);
+    
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
         System.out.println("Introduzca una frase");
         System.out.println(esPalindromo(sc.nextLine()));
     }
 
-    private static boolean esPalindromo(String s) {
+    static boolean esPalindromo(String s) {
 
-        s = s.toLowerCase().replaceAll("[^a-z]", "");
+        s = normalize(s);
         return s.contentEquals(new StringBuilder(s).reverse());
+    }
+    private static String normalize(String value) {
+        return Normalizer.normalize(value.toLowerCase(Locale.ROOT), Normalizer.Form.NFC)
+                .replaceAll("[^\\p{L}]", "");
     }
 }
