@@ -1,32 +1,58 @@
-# Training Projects Multirepo
+# Training Projects
 
-Colección de ejercicios, pruebas de concepto y pequeños proyectos realizados durante formación y práctica técnica.
+> **000 · Prácticas y exploraciones** | AlthausDev
 
-El repositorio agrupa ejemplos por tecnología para conservarlos como referencia y laboratorio personal, sin pretender que todos los subproyectos formen una única aplicación.
+Laboratorio personal de programación y archivo de aprendizaje. Reúne ejercicios independientes, prototipos y pruebas de concepto realizados en distintas etapas de formación y exploración técnica. No es una aplicación única ni un producto destinado a producción.
 
-## Contenido
+## Catálogo
 
-- `Android-Kotlin/` — ejercicios y aplicaciones Android con Kotlin.
-- `Angular/` — prácticas de frontend con Angular.
-- `Blazor/` — ejemplos y ejercicios con Blazor/.NET.
-- `C#-GUI-Frameworks/` — pruebas con frameworks de interfaz en C#.
-- `Java/` — ejercicios y proyectos Java.
-- `Python/` — scripts y prácticas con Python.
+| Área | Contenido | Herramientas |
+| --- | --- | --- |
+| [Android-Kotlin](Android-Kotlin/) | Compose, navegación, RecyclerView, intents, Room y ejercicios de interfaz | Android Studio, Kotlin, Gradle |
+| [Angular](Angular/) | ANTP-products: práctica de frontend | Node.js, npm, Angular CLI |
+| [Blazor](Blazor/) | TODO V2: solución con cliente, servidor, datos y contratos compartidos | .NET SDK |
+| [C#-GUI-Frameworks](C%23-GUI-Frameworks/) | WPF, formularios, componentes, reflexión, navegación y Blazor Server | Visual Studio, .NET SDK |
+| [Java](Java/) | Control de tráfico aéreo, Fibonacci, anagramas, palíndromos, caracteres únicos y lambdas | JDK, Maven |
+| [Python](Python/) | Espacio histórico de aprendizaje; actualmente contiene configuración de IDE | Python |
 
-## Cómo navegarlo
+## Uso
 
-Cada carpeta debe entenderse como un laboratorio independiente. Para ejecutar un ejercicio, entra en su directorio y utiliza las herramientas propias de ese stack (`npm`, Maven/Gradle, .NET, Python, etc.).
+```bash
+git clone https://github.com/AlthausDev/000-TrainingProjects.git
+cd 000-TrainingProjects
+```
 
-No existe una compilación global del repositorio porque los proyectos pertenecen a momentos y tecnologías distintas.
+Cada ejercicio tiene su propio contexto y requisitos. Consulta su manifiesto de dependencias antes de seleccionar el SDK o entorno. No existe una compilación global.
 
-Algunos subproyectos pueden conservar versiones antiguas de dependencias porque forman parte del estado histórico del ejercicio. Las alertas de seguridad relevantes se corrigen cuando afectan al código conservado en la rama principal.
+### Angular
 
-## Propósito
+```bash
+cd Angular/ANTP-products
+npm ci
+npm run build
+npm start
+```
 
-Este repositorio funciona principalmente como archivo técnico y zona de experimentación: comparar enfoques, recuperar ejemplos concretos y conservar progresión entre tecnologías.
+### Java
 
-## Licencia
+Desde el directorio de un ejercicio que contenga `pom.xml`:
 
-El contenido original de este repositorio puede reutilizarse bajo la [licencia de atribución](LICENSE). Si lo usas como base para otro proyecto, incluye una referencia razonable a **Sam Althaus / AlthausDev** y, cuando sea práctico, al repositorio original.
+```bash
+mvn clean verify
+```
 
-Las dependencias y materiales de terceros conservan sus propias licencias.
+### .NET y Android
+
+Abre la solución o proyecto correspondiente con Visual Studio o Android Studio. Restaura las dependencias y comprueba la versión del SDK indicada por el proyecto. Los ejercicios WPF requieren Windows. Los servicios que utilizan bases de datos necesitan configuración local propia; no utilices credenciales reales en el repositorio.
+
+## Calidad y mantenimiento
+
+- [Validación Angular](https://github.com/AlthausDev/000-TrainingProjects/actions/workflows/antp-angular-validation.yml) y [CI Blazor Server](https://github.com/AlthausDev/000-TrainingProjects/actions/workflows/blazor-server-ci.yml) cubren módulos concretos, no el catálogo completo.
+- Dependabot supervisa los manifiestos npm y NuGet configurados.
+- Los ejercicios históricos pueden conservar versiones antiguas; no se presupone que todos compilen con el SDK más reciente.
+- Se priorizan correcciones reproducibles, claridad y separación de responsabilidades frente a modernizaciones indiscriminadas.
+- Los artefactos de compilación, cachés y configuración personal del IDE no deben incorporarse al control de versiones.
+
+## Autoría y licencia
+
+Sam Althaus / AlthausDev. Consulta la [licencia de atribución](LICENSE) antes de reutilizar el contenido. Las dependencias y materiales de terceros conservan sus propias licencias.
