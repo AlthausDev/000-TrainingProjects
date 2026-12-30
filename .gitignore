@@ -1,0 +1,26 @@
+# Local IDE state
+.idea/
+.vs/
+*.iml
+*.user
+*.suo
+
+# Build outputs and caches
+**/bin/
+**/obj/
+**/target/
+**/build/
+**/.gradle/
+**/node_modules/
+**/.angular/cache/
+**/dist/
+**/coverage/
+**/__pycache__/
+*.py[cod]
+.venv/
+
+# Local configuration
+local.properties
+.env
+.env.local
+*.log
