@@ -3,26 +3,33 @@ package org.example;
 import java.util.Scanner;
 
 public class Main {
-
-    private static Scanner sc = new Scanner(System.in);
-
     public static void main(String[] args) {
-        System.out.println("Introduzca la posición del número de la secuencia de Fibonacci que desea ver:");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Introduzca una posición de Fibonacci (0-92):");
+        if (!sc.hasNextInt()) {
+            System.out.println("La posición debe ser un número entero.");
+            return;
+        }
         int position = sc.nextInt();
+        if (position < 0 || position > 92) {
+            System.out.println("La posición debe estar entre 0 y 92.");
+            return;
+        }
         System.out.println("Fibonacci en posición " + position + ": " + fibonacci(position));
     }
 
-    private static long fibonacci(int position) {
-        if (position == 0) return 0;
-        if (position == 1) return 1;
-
-        long i = 0, j = 1;
-
-        for (int z = 1; z < position; z++) {
-            j = i + (i = j); //
+    static long fibonacci(int position) {
+        if (position < 0 || position > 92) {
+            throw new IllegalArgumentException("Position must be between 0 and 92");
         }
-
-        return j;
+        if (position == 0) return 0;
+        long previous = 0;
+        long current = 1;
+        for (int i = 1; i < position; i++) {
+            long next = previous + current;
+            previous = current;
+            current = next;
+        }
+        return current;
     }
-
 }
