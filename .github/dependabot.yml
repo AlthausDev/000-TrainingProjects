@@ -17,7 +17,7 @@ updates:
           - minor
           - patch
     ignore:
-      - dependency-name: "@angular/*"
+      - dependency-name: "*"
         update-types:
           - version-update:semver-major
 
