@@ -1,26 +1,29 @@
 package org.example;
 
 import java.util.Scanner;
+import java.util.Locale;
+import java.text.Normalizer;
 
 public class Main {
 
-    private static Scanner sc = new Scanner(System.in);
+    
 
-    private static String palabra1, palabra2;
+
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
         System.out.println("Introduzca la primera palabra");
-        palabra1 = sc.nextLine();
+        String palabra1 = sc.nextLine();
         System.out.println("Introduzca la segunda palabra");
-        palabra2 = sc.nextLine();
+        String palabra2 = sc.nextLine();
 
         System.out.println(anagrama(palabra1, palabra2));
     }
 
-    private static boolean anagrama(String palabra1, String palabra2) {
+    static boolean anagrama(String palabra1, String palabra2) {
 
-        String filtro1 = palabra1.toLowerCase().replaceAll("[^a-z]", "");
-        String filtro2 = palabra2.toLowerCase().replaceAll("[^a-z]", "");
+        String filtro1 = normalize(palabra1);
+        String filtro2 = normalize(palabra2);
 
         if (filtro1.length() != filtro2.length()) {
             return false;
@@ -35,4 +38,8 @@ public class Main {
         return java.util.Arrays.equals(arr1, arr2);
     }
 
+    private static String normalize(String value) {
+        return Normalizer.normalize(value.toLowerCase(Locale.ROOT), Normalizer.Form.NFC)
+                .replaceAll("[^\\p{L}]", "");
+    }
 }
