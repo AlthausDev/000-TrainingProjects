@@ -1,0 +1,30 @@
+name: Java exercise regression checks
+on:
+  push:
+    branches: [master]
+    paths: ['Java/**', '.github/workflows/java-exercises.yml']
+  pull_request:
+    branches: [master]
+    paths: ['Java/**', '.github/workflows/java-exercises.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and run regression checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          for exercise in JTP-Fibonacci JTP-NoRepeat JTP-Palindromo Anagramas; do
+            output=$(mktemp -d)
+            javac -encoding UTF-8 -d "$output" "Java/$exercise/src/main/java/org/example/Main.java" "Java/$exercise/src/test/java/org/example/RegressionTest.java"
+            java -cp "$output" org.example.RegressionTest
+            rm -rf "$output"
+          done
