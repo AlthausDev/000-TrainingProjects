@@ -13,7 +13,7 @@ Laboratorio personal de programación y archivo de aprendizaje. Reúne ejercicio
 | [Blazor](Blazor/) | TODO V2: solución con cliente, servidor, datos y contratos compartidos | .NET SDK |
 | [C#-GUI-Frameworks](C%23-GUI-Frameworks/) | WPF, formularios, componentes, reflexión, navegación y Blazor Server | Visual Studio, .NET SDK |
 | [Java](Java/) | Control de tráfico aéreo, Fibonacci, anagramas, palíndromos, caracteres únicos y lambdas | JDK, Maven |
-| [Python](Python/) | Espacio histórico de aprendizaje; actualmente contiene configuración de IDE | Python |
+| [Python](Python/) | Espacio histórico de aprendizaje (conservado en el historial) | Python |
 
 ## Uso
 
@@ -44,6 +44,10 @@ mvn clean verify
 ### .NET y Android
 
 Abre la solución o proyecto correspondiente con Visual Studio o Android Studio. Restaura las dependencias y comprueba la versión del SDK indicada por el proyecto. Los ejercicios WPF requieren Windows. Los servicios que utilizan bases de datos necesitan configuración local propia; no utilices credenciales reales en el repositorio.
+
+## Conservación histórica
+
+Este repositorio se conserva principalmente por su historial de commits y su valor como registro de aprendizaje. La limpieza del árbol actual no reescribe el historial: los estados anteriores siguen disponibles mediante Git. No se garantiza soporte activo de cada ejercicio.
 
 ## Calidad y mantenimiento
 
